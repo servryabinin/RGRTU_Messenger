@@ -267,14 +267,11 @@
                                                                     MouseLeftButtonUp="MediaAttachment_Click">
                                                                 <Grid>
                                                                     <MediaElement Source="{Binding VideoSourcePath}"
-                                                                                  LoadedBehavior="Manual" UnloadedBehavior="Manual"
+                                                                                  LoadedBehavior="Play" UnloadedBehavior="Pause"
                                                                                   Stretch="Uniform" StretchDirection="DownOnly"
                                                                                   MaxWidth="320" MaxHeight="240"
                                                                                   IsHitTestVisible="False"
-                                                                                  IsMuted="True" Volume="0"
-                                                                                  Loaded="VideoMediaElement_Loaded"
-                                                                                  MediaOpened="VideoMediaElement_MediaOpened"
-                                                                                  Unloaded="VideoMediaElement_Unloaded"/>
+                                                                                  IsMuted="{Binding IsMuted, FallbackValue=True}" Volume="1"/>
                                                                     <Button Content="{Binding MuteIcon}" HorizontalAlignment="Right"
                                                                             VerticalAlignment="Top" Width="30" Height="30" Margin="6"
                                                                             FontSize="14" Padding="0" Background="#AA000000"
@@ -627,7 +624,13 @@
                                     <DataGrid.Columns>
                                         <DataGridTextColumn Header="Дата и время события" Binding="{Binding TimestampText}"
                                                             Width="170" MinWidth="160"/>
-                                        <DataGridTextColumn Header="Тип" Binding="{Binding Level}" Width="70" MinWidth="65"/>
+                                        <DataGridTextColumn Header="Тип" Binding="{Binding Level}" Width="70" MinWidth="65">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock" BasedOn="{x:Static DataGridTextColumn.DefaultElementStyle}">
+                                                    <Setter Property="Foreground" Value="{Binding LevelBrush}"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
                                         <DataGridTextColumn Header="Содержимое события" Binding="{Binding Message}" Width="*">
                                             <DataGridTextColumn.ElementStyle>
                                                 <Style TargetType="TextBlock">

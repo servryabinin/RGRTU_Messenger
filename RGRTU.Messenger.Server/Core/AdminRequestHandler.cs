@@ -235,8 +235,7 @@ namespace RGRTU.Messenger.Server.Core
                         $"Ваша учётная запись заблокирована администратором. Причина: {reason}");
                 }
 
-                if (request.IsBlocked)
-                    await _server.BroadcastChatMembersAsync();
+                await _server.BroadcastChatMembersAsync();
 
                 Log.Information("Администратор {Admin} {Action} пользователя {Login}. Причина: {Reason}. Отключено сессий: {Count}",
                     session.Username,

@@ -846,64 +846,12 @@ namespace RGRTU.Messenger.Client.Views
                 MediaHelper.OpenExternally(msg.LocalPath);
         }
 
-        private void VideoMediaElement_Loaded(object sender, RoutedEventArgs e)
-        {
-            if (sender is MediaElement media)
-                ApplyMuteState(media);
-        }
-
-        private void VideoMediaElement_MediaOpened(object sender, RoutedEventArgs e)
-        {
-            if (sender is MediaElement media)
-            {
-                ApplyMuteState(media);
-                media.Play();
-            }
-        }
-
-        private void VideoMediaElement_Unloaded(object sender, RoutedEventArgs e)
-        {
-            if (sender is MediaElement media)
-                media.Pause();
-        }
-
-        private static void ApplyMuteState(MediaElement media)
-        {
-            bool muted = (media.DataContext as ChatMessageViewModel)?.IsMuted ?? true;
-            media.IsMuted = muted;
-            media.Volume = muted ? 0 : 1;
-        }
-
         private void VideoMuteButton_Click(object sender, RoutedEventArgs e)
         {
             e.Handled = true;
             if (sender is not Button btn || btn.Tag is not ChatMessageViewModel msg) return;
 
             msg.IsMuted = !msg.IsMuted;
-            var media = FindVisualChild<MediaElement>(btn.Parent as DependencyObject);
-            if (media != null)
-            {
-                media.IsMuted = msg.IsMuted;
-                media.Volume = msg.IsMuted ? 0 : 1;
-            }
-        }
-
-        private static T? FindVisualChild<T>(DependencyObject? parent) where T : DependencyObject
-        {
-            if (parent == null) return null;
-
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
-            {
-                var child = VisualTreeHelper.GetChild(parent, i);
-                if (child is T typed)
-                    return typed;
-
-                var nested = FindVisualChild<T>(child);
-                if (nested != null)
-                    return nested;
-            }
-
-            return null;
         }
 
         private void AttachmentBlock_Click(object sender, MouseButtonEventArgs e)
@@ -1230,6 +1178,9 @@ namespace RGRTU.Messenger.Client.Views
 
         private void ShowLogFile(LogFileViewModel file, List<LogEntryViewModel> entries)
         {
+            foreach (var entry in entries)
+                entry.LevelBrush = GetLevelBrush(entry.Level);
+
             _allLogEntries = entries;
 
             LogNameTextBlock.Text = file.Name;
